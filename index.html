@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas Gift Exchange — Campfire Edition</title>
+  <title>Christmas Gift Exchange — Fuji Campfire Edition</title>
   <style>
     :root {
       --bg-top: #070d1f;
@@ -103,8 +103,7 @@
       position: relative; min-height: 580px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 0;
-      background: radial-gradient(ellipse 90% 60% at 50% 78%, rgba(251, 146, 60, 0.22), transparent 65%),
-                  linear-gradient(180deg, #091229 0%, #101f42 58%, #1e293b 100%);
+      background: linear-gradient(180deg, #071026 0%, #13254d 58%, #1e293b 100%);
     }
     .stage-hud {
       position: relative; z-index: 20;
@@ -121,11 +120,15 @@
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
+    .fuji-scene {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 1; pointer-events: none;
+    }
     .snow-ground {
-      position: absolute; left: -10%; right: -10%; bottom: -32px; height: 190px;
+      position: absolute; left: -12%; right: -12%; bottom: -36px; height: 210px;
       border-radius: 50% 50% 0 0 / 70% 70% 0 0;
-      background: linear-gradient(180deg, #334155 0%, #1e293b 65%, #0f172a 100%);
-      border-top: 2px solid rgba(226, 232, 240, 0.25); z-index: 2;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.24) 0%, rgba(30, 41, 59, 0.88) 52%, #0f172a 100%);
+      border-top: 2px solid rgba(226, 232, 240, 0.35); z-index: 2;
     }
     .fire-glow {
       position: absolute; left: 50%; top: 58%;
@@ -266,7 +269,7 @@
 
   <header>
     <div class="brand">
-      <h1>🔥 Christmas Gift Exchange</h1>
+      <h1>🗻 Christmas Gift Exchange</h1>
       <span class="room-badge" id="roomBadge">ห้อง: ---</span>
     </div>
     <div class="toolbar">
@@ -298,6 +301,40 @@
       </div>
 
       <div class="arena" id="arena">
+        <!-- Mount Fuji SVG Backdrop -->
+        <svg class="fuji-scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#071026"/>
+              <stop offset="55%" stop-color="#192d5c"/>
+              <stop offset="100%" stop-color="#3b2f5e"/>
+            </linearGradient>
+            <linearGradient id="fujiBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#334e82"/>
+              <stop offset="100%" stop-color="#16233d"/>
+            </linearGradient>
+            <linearGradient id="fujiSnow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="600" fill="url(#fujiSky)"/>
+          <circle cx="940" cy="125" r="46" fill="#fef9c3" opacity="0.92"/>
+          <circle cx="960" cy="112" r="42" fill="#0d1c3d" opacity="0.9"/>
+          <circle cx="180" cy="95" r="2" fill="#fff"/>
+          <circle cx="340" cy="150" r="1.5" fill="#fde68a"/>
+          <circle cx="520" cy="75" r="2" fill="#fff"/>
+          <circle cx="720" cy="130" r="1.5" fill="#bae6fd"/>
+          <circle cx="1090" cy="180" r="2" fill="#fff"/>
+
+          <!-- Mount Fuji -->
+          <path d="M120 520 Q450 410 535 195 Q575 145 600 145 Q625 145 665 195 Q750 410 1080 520 Z" fill="url(#fujiBody)"/>
+          <path d="M535 195 Q575 145 600 145 Q625 145 665 195 L635 236 L608 216 L596 244 L574 220 L554 238 Z" fill="url(#fujiSnow)"/>
+
+          <!-- Distant pine silhouettes -->
+          <path d="M0 470 L90 390 L180 470 L280 415 L390 500 L820 500 L930 415 L1040 465 L1200 395 L1200 600 L0 600 Z" fill="#0c172e" opacity="0.88"/>
+        </svg>
+
         <div class="fire-glow"></div>
         <div class="orbit-guide"></div>
 
