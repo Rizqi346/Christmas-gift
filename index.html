@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas Gift Exchange — Fuji Campfire Edition</title>
+  <title>Christmas Gift Exchange — Fuji Snowfall Edition</title>
   <style>
     :root {
       --bg-top: #070d1f;
@@ -28,7 +28,7 @@
       position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.3;
       background:
         radial-gradient(ellipse 65% 35% at 20% 12%, rgba(16, 185, 129, 0.25), transparent 70%),
-        radial-gradient(ellipse 60% 35% at 82% 18%, rgba(251, 146, 60, 0.22), transparent 70%);
+        radial-gradient(ellipse 60% 35% at 82% 18%, rgba(56, 189, 248, 0.24), transparent 70%);
     }
     #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
     header {
@@ -125,9 +125,9 @@
       object-fit: cover; z-index: 1; pointer-events: none;
     }
     .snow-ground {
-      position: absolute; left: -12%; right: -12%; bottom: -36px; height: 210px;
+      position: absolute; left: -14%; right: -14%; bottom: -40px; height: 220px;
       border-radius: 50% 50% 0 0 / 70% 70% 0 0;
-      background: linear-gradient(180deg, rgba(226, 232, 240, 0.24) 0%, rgba(30, 41, 59, 0.88) 52%, #0f172a 100%);
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.26) 0%, rgba(30, 41, 59, 0.88) 54%, #0f172a 100%);
       border-top: 2px solid rgba(226, 232, 240, 0.35); z-index: 2;
     }
     .fire-glow {
@@ -199,25 +199,55 @@
       50% { left: 45%; top: 11%; transform: rotate(2deg); }
       100% { left: 115%; top: 16%; transform: rotate(-3deg); }
     }
+
+    /* Snowflake -> Enlarge -> Morph into Gift Box -> Suspense Shake */
     .gift-drop {
-      position: fixed; left: 50%; top: -140px; width: 120px; z-index: 45;
+      position: fixed; left: 50%; top: -90px; width: 132px; height: 132px; z-index: 45;
       transform: translateX(-50%); pointer-events: none; opacity: 0;
     }
-    .gift-drop.dropping { opacity: 1; animation: slowDrop 2.7s cubic-bezier(0.25, 0.85, 0.45, 1) forwards; }
-    @keyframes slowDrop {
-      0% { top: -140px; transform: translateX(-50%) rotate(-12deg) scale(0.85); }
-      65% { top: 44%; transform: translateX(-50%) rotate(8deg) scale(1.06); }
-      82% { top: 39%; transform: translateX(-50%) rotate(-4deg) scale(0.98); }
-      100% { top: 42%; transform: translateX(-50%) rotate(0deg) scale(1.05); }
+    .gift-drop .flake-layer,
+    .gift-drop .box-layer {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transition: opacity 0.35s ease;
+    }
+    .gift-drop .box-layer { opacity: 0; }
+    .gift-drop.dropping {
+      opacity: 1;
+      animation: flakeGrowDrop 2.9s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    .gift-drop.dropping .flake-layer {
+      opacity: 1;
+      animation: flakeSpinGrow 2.9s ease-in-out forwards;
+    }
+    .gift-drop.morphing .flake-layer { opacity: 0; }
+    .gift-drop.morphing .box-layer,
+    .gift-drop.suspense .box-layer { opacity: 1; }
+    .gift-drop.morphing {
+      opacity: 1; top: 42%; transform: translateX(-50%) scale(1.08);
+      animation: boxPopMorph 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes flakeGrowDrop {
+      0% { top: -80px; transform: translateX(-50%) scale(0.22); }
+      55% { top: 28%; transform: translateX(-50%) scale(0.68); }
+      100% { top: 42%; transform: translateX(-50%) scale(1.05); }
+    }
+    @keyframes flakeSpinGrow {
+      0% { transform: rotate(0deg); filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.8)); }
+      100% { transform: rotate(280deg); filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.95)); }
+    }
+    @keyframes boxPopMorph {
+      0% { transform: translateX(-50%) scale(0.72); }
+      65% { transform: translateX(-50%) scale(1.22); }
+      100% { transform: translateX(-50%) scale(1.1); }
     }
     .gift-drop.suspense {
-      opacity: 1; top: 42%; transform: translateX(-50%) scale(1.12);
+      opacity: 1; top: 42%; transform: translateX(-50%) scale(1.14);
       animation: suspenseShake 0.16s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.9));
+      filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.95));
     }
     @keyframes suspenseShake {
-      from { transform: translateX(-53%) rotate(-5deg) scale(1.12); }
-      to { transform: translateX(-47%) rotate(5deg) scale(1.16); }
+      from { transform: translateX(-53%) rotate(-5deg) scale(1.14); }
+      to { transform: translateX(-47%) rotate(5deg) scale(1.18); }
     }
 
     .modal-backdrop {
@@ -301,38 +331,40 @@
       </div>
 
       <div class="arena" id="arena">
-        <!-- Mount Fuji SVG Backdrop -->
-        <svg class="fuji-scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+        <!-- Full Mountain Range with Mount Fuji Centered -->
+        <svg class="fuji-scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#071026"/>
-              <stop offset="55%" stop-color="#192d5c"/>
-              <stop offset="100%" stop-color="#3b2f5e"/>
+              <stop offset="0%" stop-color="#060e24"/>
+              <stop offset="55%" stop-color="#172b59"/>
+              <stop offset="100%" stop-color="#362d5c"/>
+            </linearGradient>
+            <linearGradient id="rangeBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#223763"/>
+              <stop offset="100%" stop-color="#101c36"/>
             </linearGradient>
             <linearGradient id="fujiBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#334e82"/>
-              <stop offset="100%" stop-color="#16233d"/>
+              <stop offset="0%" stop-color="#3b5a94"/>
+              <stop offset="100%" stop-color="#152340"/>
             </linearGradient>
             <linearGradient id="fujiSnow" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffffff"/>
               <stop offset="100%" stop-color="#bae6fd"/>
             </linearGradient>
           </defs>
-          <rect width="1200" height="600" fill="url(#fujiSky)"/>
-          <circle cx="940" cy="125" r="46" fill="#fef9c3" opacity="0.92"/>
-          <circle cx="960" cy="112" r="42" fill="#0d1c3d" opacity="0.9"/>
-          <circle cx="180" cy="95" r="2" fill="#fff"/>
-          <circle cx="340" cy="150" r="1.5" fill="#fde68a"/>
-          <circle cx="520" cy="75" r="2" fill="#fff"/>
-          <circle cx="720" cy="130" r="1.5" fill="#bae6fd"/>
-          <circle cx="1090" cy="180" r="2" fill="#fff"/>
+          <rect width="1440" height="600" fill="url(#fujiSky)"/>
+          <circle cx="1160" cy="115" r="44" fill="#fef9c3" opacity="0.92"/>
+          <circle cx="1178" cy="102" r="40" fill="#0d1c3d" opacity="0.9"/>
 
-          <!-- Mount Fuji -->
-          <path d="M120 520 Q450 410 535 195 Q575 145 600 145 Q625 145 665 195 Q750 410 1080 520 Z" fill="url(#fujiBody)"/>
-          <path d="M535 195 Q575 145 600 145 Q625 145 665 195 L635 236 L608 216 L596 244 L574 220 L554 238 Z" fill="url(#fujiSnow)"/>
+          <!-- Full-width mountain ranges -->
+          <path d="M0 440 L180 280 L360 400 L540 310 L720 420 L920 300 L1140 410 L1320 295 L1440 390 L1440 600 L0 600 Z" fill="url(#rangeBack)"/>
 
-          <!-- Distant pine silhouettes -->
-          <path d="M0 470 L90 390 L180 470 L280 415 L390 500 L820 500 L930 415 L1040 465 L1200 395 L1200 600 L0 600 Z" fill="#0c172e" opacity="0.88"/>
+          <!-- Centered Mount Fuji -->
+          <path d="M220 530 Q540 415 645 190 Q692 136 720 136 Q748 136 795 190 Q900 415 1220 530 Z" fill="url(#fujiBody)"/>
+          <path d="M645 190 Q692 136 720 136 Q748 136 795 190 L760 234 L730 212 L716 244 L692 216 L668 236 Z" fill="url(#fujiSnow)"/>
+
+          <!-- Foreground alpine ridges -->
+          <path d="M0 500 L190 420 L380 515 L620 470 L840 515 L1080 430 L1280 505 L1440 445 L1440 600 L0 600 Z" fill="#0c172e" opacity="0.92"/>
         </svg>
 
         <div class="fire-glow"></div>
@@ -374,13 +406,25 @@
     <path d="M218 55 L210 36 M224 55 L234 38" stroke="#fef08a" stroke-width="3"/>
   </svg>
 
-  <svg class="gift-drop" id="giftDrop" viewBox="0 0 140 140">
-    <rect x="22" y="48" width="96" height="76" rx="10" fill="#e11d48"/>
-    <rect x="62" y="48" width="16" height="76" fill="#fde047"/>
-    <rect x="14" y="32" width="112" height="22" rx="7" fill="#be123c"/>
-    <rect x="62" y="32" width="16" height="22" fill="#facc15"/>
-    <circle cx="70" cy="24" r="12" fill="#fde047"/>
-  </svg>
+  <!-- Snowflake -> Gift Box Morph Drop -->
+  <div class="gift-drop" id="giftDrop">
+    <svg class="flake-layer" viewBox="0 0 140 140">
+      <g stroke="#e0f2fe" stroke-width="6" stroke-linecap="round">
+        <line x1="70" y1="12" x2="70" y2="128"/>
+        <line x1="12" y1="70" x2="128" y2="70"/>
+        <line x1="29" y1="29" x2="111" y2="111"/>
+        <line x1="111" y1="29" x2="29" y2="111"/>
+      </g>
+      <circle cx="70" cy="70" r="16" fill="#fde047"/>
+    </svg>
+    <svg class="box-layer" viewBox="0 0 140 140">
+      <rect x="22" y="48" width="96" height="76" rx="10" fill="#e11d48"/>
+      <rect x="62" y="48" width="16" height="76" fill="#fde047"/>
+      <rect x="14" y="32" width="112" height="22" rx="7" fill="#be123c"/>
+      <rect x="62" y="32" width="16" height="22" fill="#facc15"/>
+      <circle cx="70" cy="24" r="12" fill="#fde047"/>
+    </svg>
+  </div>
 
   <div class="modal-backdrop" id="revealModal">
     <div class="modal-card">
@@ -625,12 +669,19 @@
       syncUI();
 
       const santa = document.getElementById('santaSleigh'), gift = document.getElementById('giftDrop');
-      santa.classList.remove('fly'); gift.classList.remove('dropping', 'suspense');
+      santa.classList.remove('fly');
+      gift.classList.remove('dropping', 'morphing', 'suspense');
       void santa.offsetWidth; santa.classList.add('fly');
       if (state.soundOn) startBGM();
       playDrumroll(5600);
+
+      // 1) Snowflake drops & grows
       setTimeout(() => gift.classList.add('dropping'), 950);
-      setTimeout(() => { gift.classList.remove('dropping'); gift.classList.add('suspense'); }, 3650);
+      // 2) Morphs into gift box
+      setTimeout(() => { gift.classList.remove('dropping'); gift.classList.add('morphing'); }, 3850);
+      // 3) Suspense shake
+      setTimeout(() => { gift.classList.remove('morphing'); gift.classList.add('suspense'); }, 4350);
+      // 4) Flash & open reveal modal
       setTimeout(() => {
         gift.classList.remove('suspense');
         const flash = document.getElementById('flashOverlay');
@@ -721,17 +772,25 @@
     let flakes = [];
     function resizeSnow() {
       snowCanvas.width = innerWidth; snowCanvas.height = innerHeight;
-      flakes = Array.from({ length: 90 }, () => ({
-        x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.5 + Math.random() * 3, s: 0.6 + Math.random() * 1.4
+      flakes = Array.from({ length: 160 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: 1.4 + Math.random() * 3.4,
+        s: 0.7 + Math.random() * 1.6,
+        drift: (Math.random() - 0.5) * 0.9,
+        phase: Math.random() * Math.PI * 2
       }));
     }
     resizeSnow(); addEventListener('resize', resizeSnow);
-    (function loopSnow() {
+    (function loopSnow(ts = 0) {
       sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      sctx.fillStyle = 'rgba(255,255,255,0.75)';
       flakes.forEach(f => {
         f.y += f.s;
-        if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+        f.x += f.drift + Math.sin(ts * 0.0015 + f.phase) * 0.45;
+        if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+        sctx.fillStyle = 'rgba(255,255,255,0.82)';
         sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill();
       });
       requestAnimationFrame(loopSnow);
