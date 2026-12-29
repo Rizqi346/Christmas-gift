@@ -124,6 +124,16 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; z-index: 1; pointer-events: none;
     }
+    .moon-glow {
+      position: absolute; right: 11%; top: 10%; width: 150px; height: 150px;
+      border-radius: 50%; z-index: 2; pointer-events: none;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.35) 0%, rgba(186, 230, 253, 0.12) 48%, transparent 72%);
+      animation: moonPulse 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes moonPulse {
+      from { transform: scale(0.96); opacity: 0.8; }
+      to { transform: scale(1.06); opacity: 1; }
+    }
     .snow-ground {
       position: absolute; left: -14%; right: -14%; bottom: -40px; height: 220px;
       border-radius: 50% 50% 0 0 / 70% 70% 0 0;
@@ -164,7 +174,7 @@
     }
 
     .walker {
-      position: absolute; z-index: 12; width: 84px;
+      position: absolute; z-index: 12; width: 88px;
       transform-origin: center bottom;
       display: flex; flex-direction: column; align-items: center;
       pointer-events: none;
@@ -181,23 +191,33 @@
       box-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
     }
     .walker-body {
-      animation: bounceWalk 0.44s ease-in-out infinite alternate;
+      animation: bounceWalk 0.42s ease-in-out infinite alternate;
       transition: transform 0.14s ease-out;
     }
+    .arm-l { transform-origin: 18px 58px; animation: armSwingL 0.42s ease-in-out infinite alternate; }
+    .arm-r { transform-origin: 54px 58px; animation: armSwingR 0.42s ease-in-out infinite alternate; }
+    .leg-l { transform-origin: 30px 72px; animation: legStepL 0.42s ease-in-out infinite alternate; }
+    .leg-r { transform-origin: 42px 72px; animation: legStepR 0.42s ease-in-out infinite alternate; }
     @keyframes bounceWalk {
-      from { transform: translateY(0px) rotate(-4deg); }
-      to { transform: translateY(-7px) rotate(4deg); }
+      from { transform: translateY(0px); }
+      to { transform: translateY(-5px); }
     }
+    @keyframes armSwingL { from { transform: rotate(18deg); } to { transform: rotate(-22deg); } }
+    @keyframes armSwingR { from { transform: rotate(-22deg); } to { transform: rotate(18deg); } }
+    @keyframes legStepL { from { transform: rotate(-16deg); } to { transform: rotate(18deg); } }
+    @keyframes legStepR { from { transform: rotate(18deg); } to { transform: rotate(-16deg); } }
 
+    /* Christmas Plane */
     .santa-sleigh {
-      position: fixed; top: 14%; left: -340px; width: 260px; z-index: 40;
+      position: fixed; top: 14%; left: -340px; width: 270px; z-index: 40;
       pointer-events: none; opacity: 0;
+      filter: drop-shadow(0 8px 18px rgba(253, 224, 71, 0.35));
     }
-    .santa-sleigh.fly { opacity: 1; animation: santaFly 3.6s cubic-bezier(0.22, 0.7, 0.36, 1) forwards; }
-    @keyframes santaFly {
-      0% { left: -320px; top: 18%; transform: rotate(-4deg); }
-      50% { left: 45%; top: 11%; transform: rotate(2deg); }
-      100% { left: 115%; top: 16%; transform: rotate(-3deg); }
+    .santa-sleigh.fly { opacity: 1; animation: planeFly 3.6s cubic-bezier(0.22, 0.7, 0.36, 1) forwards; }
+    @keyframes planeFly {
+      0% { left: -320px; top: 17%; transform: rotate(-2deg); }
+      50% { left: 44%; top: 12%; transform: rotate(1.5deg); }
+      100% { left: 115%; top: 15%; transform: rotate(-1.5deg); }
     }
 
     /* Snowflake -> Enlarge -> Morph into Gift Box -> Suspense Shake */
@@ -227,7 +247,7 @@
       animation: boxPopMorph 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
     }
     @keyframes flakeGrowDrop {
-      0% { top: -80px; transform: translateX(-50%) scale(0.22); }
+      0% { top: 12%; transform: translateX(-50%) scale(0.22); }
       55% { top: 28%; transform: translateX(-50%) scale(0.68); }
       100% { top: 42%; transform: translateX(-50%) scale(1.05); }
     }
@@ -331,7 +351,9 @@
       </div>
 
       <div class="arena" id="arena">
-        <!-- Full Mountain Range with Mount Fuji Centered -->
+        <div class="moon-glow"></div>
+
+        <!-- Full Mountain Range with Mount Fuji Centered + Moon -->
         <svg class="fuji-scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1">
@@ -353,8 +375,12 @@
             </linearGradient>
           </defs>
           <rect width="1440" height="600" fill="url(#fujiSky)"/>
-          <circle cx="1160" cy="115" r="44" fill="#fef9c3" opacity="0.92"/>
-          <circle cx="1178" cy="102" r="40" fill="#0d1c3d" opacity="0.9"/>
+
+          <!-- Full Moon + Soft Craters -->
+          <circle cx="1180" cy="118" r="52" fill="#fef9c3"/>
+          <circle cx="1164" cy="105" r="9" fill="#fde68a" opacity="0.55"/>
+          <circle cx="1196" cy="132" r="12" fill="#fde68a" opacity="0.45"/>
+          <circle cx="1192" cy="96" r="6" fill="#fde68a" opacity="0.4"/>
 
           <!-- Full-width mountain ranges -->
           <path d="M0 440 L180 280 L360 400 L540 310 L720 420 L920 300 L1140 410 L1320 295 L1440 390 L1440 600 L0 600 Z" fill="url(#rangeBack)"/>
@@ -396,14 +422,16 @@
     </section>
   </main>
 
-  <svg class="santa-sleigh" id="santaSleigh" viewBox="0 0 300 120">
-    <path d="M20 92 Q120 112 210 86" stroke="#fde047" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <polygon points="35,54 125,54 112,92 48,92" fill="#dc2626"/>
-    <circle cx="80" cy="40" r="13" fill="#fde68a"/>
-    <polygon points="68,36 92,36 80,16" fill="#ef4444"/>
-    <ellipse cx="226" cy="70" rx="28" ry="15" fill="#92400e"/>
-    <circle cx="255" cy="66" r="5" fill="#ef4444"/>
-    <path d="M218 55 L210 36 M224 55 L234 38" stroke="#fef08a" stroke-width="3"/>
+  <!-- Christmas Delivery Plane -->
+  <svg class="santa-sleigh" id="santaSleigh" viewBox="0 0 320 120">
+    <path d="M22 66 L108 66" stroke="#fde047" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <path d="M112 52 L222 52 Q256 52 272 68 L224 78 L116 78 Z" fill="#f8fafc"/>
+    <path d="M132 52 L228 52 L236 62 L132 62 Z" fill="#e11d48"/>
+    <polygon points="136,54 106,26 156,54" fill="#dc2626"/>
+    <polygon points="154,64 198,64 176,94" fill="#be123c"/>
+    <circle cx="212" cy="64" r="5" fill="#38bdf8"/>
+    <circle cx="228" cy="64" r="5" fill="#38bdf8"/>
+    <line x1="276" y1="50" x2="276" y2="82" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
   </svg>
 
   <!-- Snowflake -> Gift Box Morph Drop -->
@@ -557,19 +585,39 @@
       const { hair, dress, crown } = player.char;
       const isFemale = player.gender === 'female';
       return `
-        <svg class="walker-body" width="66" height="72" viewBox="0 0 72 80">
-          <ellipse cx="36" cy="73" rx="18" ry="4" fill="rgba(2,6,23,0.42)"/>
-          <path d="${isFemale ? 'M18 71 Q36 48 54 71 Z' : 'M20 71 L24 52 L48 52 L52 71 Z'}" fill="${dress}"/>
-          <circle cx="36" cy="36" r="22" fill="#fde68a"/>
+        <svg class="walker-body" width="72" height="86" viewBox="0 0 72 92">
+          <ellipse cx="36" cy="87" rx="18" ry="4" fill="rgba(2,6,23,0.42)"/>
+          <!-- Legs & Feet -->
+          <g class="leg-l">
+            <rect x="25" y="70" width="7" height="12" rx="3.5" fill="#1e293b"/>
+            <ellipse cx="27" cy="82" rx="6" ry="3.2" fill="#0f172a"/>
+          </g>
+          <g class="leg-r">
+            <rect x="40" y="70" width="7" height="12" rx="3.5" fill="#1e293b"/>
+            <ellipse cx="45" cy="82" rx="6" ry="3.2" fill="#0f172a"/>
+          </g>
+          <!-- Arms & Hands -->
+          <g class="arm-l">
+            <path d="M22 54 L11 66" stroke="${dress}" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="10" cy="67" r="4.2" fill="#fde68a"/>
+          </g>
+          <g class="arm-r">
+            <path d="M50 54 L61 66" stroke="${dress}" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="62" cy="67" r="4.2" fill="#fde68a"/>
+          </g>
+          <!-- Torso / Dress -->
+          <path d="${isFemale ? 'M19 74 Q36 47 53 74 Z' : 'M21 74 L24 50 L48 50 L51 74 Z'}" fill="${dress}"/>
+          <!-- Head -->
+          <circle cx="36" cy="34" r="21" fill="#fde68a"/>
           ${isFemale
-            ? `<path d="M13 35 C12 14, 26 9, 36 10 C46 9, 60 14, 59 35 C54 24, 46 21, 36 21 C26 21, 18 24, 13 35 Z" fill="${hair}"/>`
-            : `<path d="M14 32 C16 14, 28 10, 36 10 C44 10, 56 14, 58 32 C50 22, 42 20, 36 20 C30 20, 22 22, 14 32 Z" fill="${hair}"/>`
+            ? `<path d="M14 33 C13 13, 26 8, 36 9 C46 8, 59 13, 58 33 C53 23, 46 20, 36 20 C26 20, 19 23, 14 33 Z" fill="${hair}"/>`
+            : `<path d="M15 30 C17 13, 28 9, 36 9 C44 9, 55 13, 57 30 C49 21, 42 19, 36 19 C30 19, 23 21, 15 30 Z" fill="${hair}"/>`
           }
-          <polygon points="24,15 29,5 36,12 43,5 48,15" fill="${crown}"/>
-          <circle cx="28" cy="38" r="3.4" fill="#0f172a"/><circle cx="44" cy="38" r="3.4" fill="#0f172a"/>
-          <circle cx="27" cy="36.8" r="1.2" fill="#ffffff"/><circle cx="43" cy="36.8" r="1.2" fill="#ffffff"/>
-          <ellipse cx="22" cy="43" rx="4.2" ry="2.6" fill="#fb7185" opacity="0.65"/><ellipse cx="50" cy="43" rx="4.2" ry="2.6" fill="#fb7185" opacity="0.65"/>
-          <path d="M32.5 45 Q36 49.5 39.5 45" stroke="#9f1239" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <polygon points="24,14 29,4 36,11 43,4 48,14" fill="${crown}"/>
+          <circle cx="28" cy="36" r="3.3" fill="#0f172a"/><circle cx="44" cy="36" r="3.3" fill="#0f172a"/>
+          <circle cx="27" cy="34.8" r="1.2" fill="#ffffff"/><circle cx="43" cy="34.8" r="1.2" fill="#ffffff"/>
+          <ellipse cx="22" cy="41" rx="4.2" ry="2.5" fill="#fb7185" opacity="0.65"/><ellipse cx="50" cy="41" rx="4.2" ry="2.5" fill="#fb7185" opacity="0.65"/>
+          <path d="M32.5 43 Q36 47.5 39.5 43" stroke="#9f1239" stroke-width="2.2" fill="none" stroke-linecap="round"/>
         </svg>
       `;
     }
@@ -668,14 +716,14 @@
       state.pendingReveal = { giver, receiver, giverId, receiverId };
       syncUI();
 
-      const santa = document.getElementById('santaSleigh'), gift = document.getElementById('giftDrop');
-      santa.classList.remove('fly');
+      const plane = document.getElementById('santaSleigh'), gift = document.getElementById('giftDrop');
+      plane.classList.remove('fly');
       gift.classList.remove('dropping', 'morphing', 'suspense');
-      void santa.offsetWidth; santa.classList.add('fly');
+      void plane.offsetWidth; plane.classList.add('fly');
       if (state.soundOn) startBGM();
       playDrumroll(5600);
 
-      // 1) Snowflake drops & grows
+      // 1) Snowflake drops from plane & enlarges
       setTimeout(() => gift.classList.add('dropping'), 950);
       // 2) Morphs into gift box
       setTimeout(() => { gift.classList.remove('dropping'); gift.classList.add('morphing'); }, 3850);
